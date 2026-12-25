@@ -10,24 +10,27 @@ canvas{display:block;width:720px;height:1280px}
 p{position:absolute;top:230px;left:50%;transform:translateX(-50%);margin:0;padding:10px 22px 13px;
 font:900 46px/1.08 Arial,sans-serif;letter-spacing:-1.2px;color:white;background:#20182a;border-radius:24px;
 text-align:center;white-space:nowrap;box-shadow:0 6px 0 #100a1466}
+#fala9,#fala10,#fala11,#fala12,#fala13,#fala2,#fala3,#fala4,#fala5{top:108px}
 b{color:#ffcf50}
 </style>
 </head>
 <body>
-<div id="filme" data-composition-id="filme" data-start="0" data-duration="30" data-width="720" data-height="1280" data-fps="30">
+<div id="filme" data-composition-id="filme" data-start="0" data-duration="35" data-width="720" data-height="1280" data-fps="30">
 <canvas id="mundo" width="720" height="1280"></canvas>
 <p id="fala0" class="clip" data-start="0" data-duration="1.80" data-track-index="1">Todo dia alguém<br><b>roubava</b></p>
 <p id="fala1" class="clip" data-start="1.8" data-duration="2.15" data-track-index="1">as cenouras do<br><b>seu Joaquim.</b></p>
-<p id="fala2" class="clip" data-start="4.05" data-duration="2.20" data-track-index="1">Então ele resolveu<br><b>descobrir</b></p>
-<p id="fala3" class="clip" data-start="6.25" data-duration="2.55" data-track-index="1">quem era<br><b>o ladrão.</b></p>
-<p id="fala4" class="clip" data-start="9" data-duration="1.85" data-track-index="1">Seguiu o <b>suspeito</b></p>
-<p id="fala5" class="clip" data-start="10.85" data-duration="2.10" data-track-index="1">até um lugar<br><b>bem estranho.</b></p>
+<p id="fala2" class="clip" data-start="4.1" data-duration="2.20" data-track-index="1">Joaquim espiou<br><b>por trás da cerca.</b></p>
+<p id="fala3" class="clip" data-start="6.4" data-duration="2.10" data-track-index="1">Pra onde ele vai<br><b>com a cenoura?</b></p>
+<p id="fala4" class="clip" data-start="8.6" data-duration="1.80" data-track-index="1">Joaquim esperou<br><b>o coelho sumir.</b></p>
+<p id="fala5" class="clip" data-start="10.7" data-duration="2.20" data-track-index="1">Só então foi<br><b>até a toca.</b></p>
 <p id="fala6" class="clip" data-start="13.35" data-duration="1.70" data-track-index="1">O <b>safado</b> tinha</p>
 <p id="fala7" class="clip" data-start="15.05" data-duration="1.95" data-track-index="1">aberto um<br><b>restaurante</b></p>
 <p id="fala8" class="clip" data-start="17" data-duration="1.95" data-track-index="1">com as cenouras<br><b>dele!</b></p>
-<p id="fala9" class="clip" data-start="19.1" data-duration="1.55" data-track-index="1">Joaquim foi exigir</p>
-<p id="fala10" class="clip" data-start="20.65" data-duration="1.80" data-track-index="1"><b>explicações.</b></p>
-<p id="fala11" class="clip" data-start="24" data-duration="1.95" data-track-index="1">Tá aqui a conta,<br><b>velhinho.</b></p>
+<p id="fala9" class="clip" data-start="19.1" data-duration="1.70" data-track-index="1">Que história<br><b>é essa?</b></p>
+<p id="fala10" class="clip" data-start="20.9" data-duration="2.05" data-track-index="1">Devolve minhas<br><b>cenouras!</b></p>
+<p id="fala11" class="clip" data-start="24.9" data-duration="1.45" data-track-index="1"><b>Obrigado!</b></p>
+<p id="fala12" class="clip" data-start="27" data-duration="2.25" data-track-index="1">Opa, faltou<br><b>uma coisa!</b></p>
+<p id="fala13" class="clip" data-start="30" data-duration="2.15" data-track-index="1">Tá aqui a conta,<br><b>velhinho.</b></p>
 </div>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/three.js"></script>
@@ -35,7 +38,7 @@ b{color:#ffcf50}
 <script>
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({paused:true});
-tl.to({t:0},{t:30,duration:30,ease:"none"});
+tl.to({t:0},{t:35,duration:35,ease:"none"});
 window.__timelines.filme = tl;
 </script>
 </body>

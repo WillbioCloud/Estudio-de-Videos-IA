@@ -1,18 +1,21 @@
-# Prévia silenciosa
+# O ladrão de cenouras • revisão de 35 s
 
-HyperFrames 0.10.70, Three.js 0.178.0, Chrome local, um worker. As capturas longas foram interrompidas pela sessão. Três trechos completos foram unidos sem recodificação.
+Render na nuvem com Chromium e Three.js. Abertura e revelação capturadas em PNG. Investigação e desfecho vieram dos MP4 aprovados, sem recodificação. A lista ordem.txt intercala 0.mp4, investigacao-04-13.mp4, 390.mp4 e previa-19-35.mp4.
 
-Na raiz, com a configuração do AGENTS.md, foram usados os comandos abaixo. O arquivo partes.txt contém as linhas `file p0.mp4`, `file p1.mp4` e `file p2.mp4`, nessa ordem.
+O MP4 de 35 s ficou fora do repositório. O arquivo previa.mp4 é da versão anterior de 30 s. As 14 legendas do SRT coincidem com o HTML em texto e tempo.
 
-```powershell
-$d = "micro-historias-3d/001-o-ladrao-de-cenouras"
-rtk node @hf lint $d
-rtk node @hf check $d --at 1,2.5,3.5,5,6.9,8.4,10,12.1,13.5,15,16.8,18.3,20.2,22.9,24.8,26,27.35,29.6 --json
-rtk node @hf render $d --start 0 --end 9 --workers 1 --fps 30 --quality looks -o $d/.hyperframes/p0.mp4
-rtk node @hf render $d --start 9 --end 19 --workers 1 --fps 30 --quality looks -o $d/.hyperframes/p1.mp4
-rtk node @hf render $d --start 19 --end 30 --workers 1 --fps 30 --quality looks -o $d/.hyperframes/p2.mp4
-rtk proxy ffmpeg -v error -n -f concat -i $d/.hyperframes/partes.txt -c copy -movflags +faststart $d/previa.mp4
-rtk proxy ffprobe -v error -count_frames -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,nb_frames,nb_read_frames,duration:format=size -of json $d/previa.mp4
+Registro dos comandos no ambiente de renderização. Os scripts auxiliares e os arquivos intermediários ficaram na sessão em nuvem.
+
+```bash
+dir=.hyperframes/completo
+v=/workspace/entrega/o-ladrao-de-cenouras-35s.mp4
+python "$dir/captura.py" $(seq 0 119) $(seq 390 569)
+for pair in '0 120' '390 180'; do
+ set -- $pair
+ ffmpeg -v error -n -framerate 30 -start_number "$1" -i "$dir/%d.png" -frames:v "$2" -an -c:v libx264 -crf 16 -pix_fmt yuv420p "$dir/$1.mp4"
+done
+ffmpeg -v warning -n -f concat -safe 0 -i "$dir/ordem.txt" -c:v copy -an -movflags +faststart "$v"
+bash "$dir/final.sh"
 ```
 
-Lint sem erros ou avisos. Check aprovado em 18 tempos. Avisos de canvas até as bordas e filme silencioso. A linha do tempo contém 12 blocos de legenda. FFprobe leu 900 quadros H.264 a 30 fps em 720 × 1280, 30 s, sem áudio. A folha quadros.jpg reúne 20 amostras das sete cenas.
+FFprobe confirmou 35,000 s, 1050 quadros em intervalos regulares de 1/30 s, 720 × 1280, uma faixa H.264 e nenhuma de áudio. FFmpeg decodificou o filme sem erros. A comparação por framemd5 confirmou a identidade dos quadros de cada trecho, inclusive os 270 da investigação e os 480 do desfecho. Cortes conferidos visualmente em 4, 13 e 19 s. Tesseract reconheceu R$ 49,90 em todos os 42 quadros do close. Sem avisos na montagem.
