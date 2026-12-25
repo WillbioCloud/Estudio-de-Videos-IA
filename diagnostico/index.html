@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Estúdio IA • Teste local</title>
+<style>
+  body { margin: 0 }
+  main { position: relative; width: 720px; height: 1280px; overflow: hidden;
+         background: #101628; color: #f4f6ff; font: 26px Consolas, monospace }
+  section { position: absolute; inset: 60px; border-block: 2px solid #535e79 }
+  header, footer { position: absolute; width: 100%; display: flex; justify-content: space-between }
+  header { top: 26px; letter-spacing: 3px }
+  footer { bottom: 26px }
+  strong { color: #68f3c2 }
+  h1 { margin: 330px 0 50px; font: bold 106px/1 Arial, sans-serif; letter-spacing: -5px }
+  .scale { height: 32px; background: repeating-linear-gradient(90deg,#919bb5 0 2px,transparent 2px 20px) }
+  .bar { height: 48px; margin-top: 14px; background: #68f3c2; transform-origin: left;
+         animation: progress 3s linear both }
+  @keyframes progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+</style>
+<main data-composition-id="diagnostico" data-start="0" data-duration="3" data-width="720" data-height="1280" data-fps="30">
+  <section>
+    <header>ESTÚDIO IA <strong>TESTE 01</strong></header>
+    <h1>Render<br>local<span style="color:#68f3c2">.</span></h1>
+    <div class="scale"></div>
+    <div class="bar" data-start="0"></div>
+    <footer>720 × 1280 <span>30 FPS</span> <span>3,00 S</span></footer>
+  </section>
+</main>
+</html>
