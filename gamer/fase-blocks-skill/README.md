@@ -20,7 +20,7 @@ Mantenha este modelo intacto. Quando houver autorização para criar um projeto,
 | Elenco | `sheet-props.ts` recebe a pasta do projeto e o programa. Use `sheet.cast.json` em CastSheet e `sheet.faces.json` em FaceSheet. |
 | Planos | `build-video.ts` lê `story.json`, `words.json` e `cast.json` na pasta informada e escreve `final.json` e `sounds.json`. Use índices desde zero e cortes crescentes. Em `story.audio`, indique `audio/<id-versao>.wav` relativo a `public/`, com cópia da voz aprovada. |
 | Prancha | `storyboard.ts` produz `beats.md`, `board_labels.json` e `storyboard.json`. A composição Final com este último gera um quadro por plano. `board_sheet.py` recebe pasta do projeto, pasta exclusiva com imagens ordenadas e caminho JPEG novo. |
-| Vídeo | Entrada `src/index.ts`, composição Final com `final.json`. O modelo usa 30 fps e assume 720 × 960 se as dimensões forem omitidas. Confirmar proporção e duração antes da prévia. |
+| Vídeo | Entrada `src/index.ts`, composição `Final` com `final.json`. Padrão de 720 × 1280 (9:16) a 30 fps. Cada dimensão explícita em `story.json` prevalece sobre o padrão. As fichas mantêm resoluções próprias. |
 
 ## Dependências e verificações pendentes
 
@@ -28,5 +28,11 @@ Conferir offline [package.json](template/package.json), [tsconfig.json](template
 
 1. Revisar código e caminhos antes de executar. Conferir Node.js, TypeScript, tsx, React, React DOM, Three.js, Zod, Remotion e CLI, Chrome com WebGL, FFmpeg e FFprobe. Garantir operação sem downloads e sem telemetria opcional, inclusive em dependências. Se faltar recurso, parar.
 2. Para os auxiliares Python, conferir NumPy, imageio-ffmpeg, OpenCV headless e faster-whisper com modelo local completo. Testar falta de modelo em ambiente sem rede, acentos, pausas, palavras interpoladas e áudio vazio.
-3. Validar tipos, JSON, referências do elenco, fichas, tempos e legenda com palavras longas. Conferir acentos na prancha do OpenCV e eventual distorção das miniaturas fixas em 3:4. Testar revisões e recusas em cada pausa.
+3. Validar tipos, JSON, referências do elenco, fichas e tempos. Conferir acentos na prancha do OpenCV. Testar revisões e recusas em cada pausa.
 4. Só após autorização, testar um trecho curto com voz e conferir metadados e reprodução. Nenhum resultado de render ou de integração foi verificado.
+
+## Conferência visual pendente em 9:16
+
+- A câmera usa a razão entre largura e altura. Com o mesmo campo de visão vertical, a cena mostra menos espaço nas laterais. Confira rostos, mãos, grupos, indicadores e trajetórias no início, meio e fim de cada movimento.
+- Em `src/remotion/Captions.tsx`, a linha de base nominal permanece a cerca de 71% da altura (909 px em 1280). A fonte, o contorno e a sombra crescem 33% em relação a 720 × 960, com a mesma largura disponível e sem quebra de linha. Confira palavras longas, acentos, margens e sobreposição à ação no tamanho final.
+- A prancha centraliza o quadro inteiro em uma área de 300 × 400, com margens quando necessário. Em 9:16, a imagem ocupa 225 × 400. Compare com o quadro original e confira também episódios com proporção personalizada.

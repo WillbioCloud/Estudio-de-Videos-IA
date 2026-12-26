@@ -106,7 +106,7 @@ const shots = story.shots.map((s: any, i: number) => {
 });
 const castPath = path.join(dir, "cast.json");
 const cast = fs.existsSync(castPath) ? JSON.parse(fs.readFileSync(castPath, "utf8")) : undefined;
-const file = shotsFile.parse({ fps: FPS, width: story.width ?? 720, height: story.height ?? 960, shots, cast });
+const file = shotsFile.parse({ fps: FPS, width: story.width ?? 720, height: story.height ?? 1280, shots, cast });
 for (const s of file.shots) for (const a of s.actors) if (cast && !cast[a.character]) throw new Error(`Plano ${s.id}: personagem "${a.character}" não consta em cast.json (${Object.keys(cast).join(", ")})`);
 fs.writeFileSync(path.join(dir, "final.json"), JSON.stringify({ shots: file, captions, audio: story.audio }, null, 1));
 sounds.sort((a, b) => a.t - b.t);

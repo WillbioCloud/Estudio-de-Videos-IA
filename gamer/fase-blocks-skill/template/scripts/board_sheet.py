@@ -12,7 +12,16 @@ if len(files) != len(labels):
 TW, TH, BAR = 300, 400, 64
 tiles = []
 for f, L in zip(files, labels):
-    im = cv2.resize(cv2.imread(f), (TW, TH), interpolation=cv2.INTER_AREA)
+    frame = cv2.imread(f)
+    if frame is None:
+        sys.exit(f"Não foi possível ler o quadro {f}")
+    h, w = frame.shape[:2]
+    scale = min(TW / w, TH / h)
+    tw, th = max(1, round(w * scale)), max(1, round(h * scale))
+    x, y = (TW - tw) // 2, (TH - th) // 2
+    im = np.full((TH, TW, 3), 28, np.uint8)
+    interpolation = cv2.INTER_AREA if scale <= 1 else cv2.INTER_LINEAR
+    im[y:y + th, x:x + tw] = cv2.resize(frame, (tw, th), interpolation=interpolation)
     bar = np.full((BAR, TW, 3), 28, np.uint8)
     cv2.putText(bar, f"{L['n']}  {L['t']:.2f}s +{L['dur']:.2f}s  {L['look']}", (6, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (120, 220, 255), 1, cv2.LINE_AA)
     cv2.putText(bar, L["camera"][:44], (6, 37), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (200, 200, 200), 1, cv2.LINE_AA)

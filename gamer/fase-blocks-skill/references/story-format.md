@@ -5,6 +5,8 @@
 ## Estrutura principal
 ```json
 {
+  "width": 720,
+  "height": 1280,
   "audio": "audio/<name>.wav",
   "names": ["Nana"],
   "endHoldFrames": 32,
@@ -14,7 +16,7 @@
 - `audio` aponta para a cópia da narração em `public/audio/`, com caminho relativo a `public/`. Substitua `<name>` pelo identificador da versão aprovada.
 - `names` preserva a grafia dos nomes nas legendas.
 - `endHoldFrames` mantém a imagem após a última palavra por 32 quadros por padrão (1,07 s).
-- As dimensões padrão são 720 × 960 a 30 fps. Use `width` e `height` para ajustar o tamanho.
+- A saída padrão é 720 × 1280 (9:16) a 30 fps. Cada campo omitido assume seu padrão. Para manter um episódio em 3:4, por exemplo, informe `"width": 720` e `"height": 960`.
 - Preencha `shots` com os planos antes de usar o arquivo.
 
 ## Palavras e marcações
